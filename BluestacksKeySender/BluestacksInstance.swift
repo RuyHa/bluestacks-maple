@@ -9,3 +9,4 @@ struct BluestacksInstance: Identifiable, Hashable {
         "\(instanceName) (PID: \(pid))"
     }
 }
+

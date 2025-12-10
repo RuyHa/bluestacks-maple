@@ -104,3 +104,4 @@ class BluestacksDetector: ObservableObject {
         return foundInstances
     }
 }
+

@@ -1,8 +1,10 @@
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
     @StateObject private var detector = BluestacksDetector()
     @StateObject private var keySenderService = KeySenderService()
+    @ObservedObject private var permissionManager = PermissionManager.shared
     
     @State private var selectedInstances: Set<Int> = []
     @State private var selectedKey: String = "t"
@@ -10,7 +12,7 @@ struct ContentView: View {
     @State private var useTimer: Bool = false
     @State private var endDate: Date = Date().addingTimeInterval(60) // 기본 1분 후
     @State private var durationMinutes: Double = 1.0
-    
+    @State private var autoFocus: Bool = true // 포커스 자동 전환 (기본값: 켜짐)
     let availableKeys = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "space"]
     
     var body: some View {
@@ -22,6 +24,21 @@ struct ContentView: View {
                     .fontWeight(.bold)
                 
                 Spacer()
+                
+                // 자동화 권한 요청 버튼
+                Button(action: {
+                    // 자동화 권한 요청 시도
+                    permissionManager.requestAutomationPermissionForBluestacks()
+                    // 0.5초 후 시스템 설정 열기
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        permissionManager.openSystemPreferences()
+                    }
+                }) {
+                    Image(systemName: "lock.shield")
+                    Text("자동화 권한")
+                }
+                .buttonStyle(.bordered)
+                .help("자동화 권한 요청 팝업을 표시하고 시스템 설정을 엽니다")
                 
                 Button(action: {
                     detector.refreshInstances()
@@ -122,6 +139,24 @@ struct ContentView: View {
                         }
                     }
                 }
+                
+                // 포커스 자동 전환 설정
+                HStack {
+                    Toggle(isOn: $autoFocus) {
+                        Text("포커스 자동 전환")
+                    }
+                    .frame(width: 100, alignment: .trailing)
+                    
+                    if autoFocus {
+                        Text("키 전송 시 블루스택으로 자동 포커스")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    } else {
+                        Text("포커스 필요 (수동)")
+                            .font(.caption)
+                            .foregroundColor(.orange)
+                    }
+                }
             }
             .padding(.horizontal)
             
@@ -173,7 +208,9 @@ struct ContentView: View {
             instances: selectedInstances,
             key: selectedKey,
             interval: interval,
-            endDate: endDate
+            endDate: endDate,
+            autoFocus: autoFocus
         )
     }
 }
+
