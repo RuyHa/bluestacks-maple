@@ -32,3 +32,4 @@ python main.py
 - Accessibility 권한이 필요합니다
 
 
+
