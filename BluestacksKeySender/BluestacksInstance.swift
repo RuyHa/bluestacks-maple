@@ -10,3 +10,4 @@ struct BluestacksInstance: Identifiable, Hashable {
     }
 }
 
+

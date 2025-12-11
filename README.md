@@ -31,3 +31,4 @@ python main.py
 - 블루스택이 실행 중이어야 합니다
 - Accessibility 권한이 필요합니다
 
+
