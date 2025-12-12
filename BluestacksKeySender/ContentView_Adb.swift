@@ -5,13 +5,15 @@ struct ContentView_Adb: View {
     @StateObject private var keySenderService = AdbKeySenderService()
     
     @State private var selectedInstances: Set<Int> = []
-    @State private var selectedKey: String = "t"
+    @State private var selectedPreset: String = "파퀘돌이"
     @State private var interval: Double = 1.0
     @State private var useTimer: Bool = false
     @State private var endDate: Date = Date().addingTimeInterval(60)
     @State private var durationMinutes: Double = 1.0
     
-    let availableKeys = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "space"]
+    private var availablePresets: [Preset] {
+        PresetManager.shared.getPresets()
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -84,16 +86,29 @@ struct ContentView_Adb: View {
                 Text("설정:")
                     .font(.headline)
                 
-                // 키 선택
+                // 프리셋 선택
                 HStack {
-                    Text("키:")
+                    Text("프리셋:")
                         .frame(width: 100, alignment: .trailing)
-                    Picker("", selection: $selectedKey) {
-                        ForEach(availableKeys, id: \.self) { key in
-                            Text(key.uppercased()).tag(key)
+                    Picker("", selection: $selectedPreset) {
+                        ForEach(availablePresets, id: \.name) { preset in
+                            VStack(alignment: .leading) {
+                                Text(preset.name).tag(preset.name)
+                            }
                         }
                     }
-                    .frame(width: 100)
+                    .frame(width: 200)
+                }
+                
+                // 프리셋 설명
+                if let preset = availablePresets.first(where: { $0.name == selectedPreset }) {
+                    HStack {
+                        Text("")
+                            .frame(width: 100, alignment: .trailing)
+                        Text(preset.description)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
                 }
                 
                 // 간격 설정
@@ -121,13 +136,23 @@ struct ContentView_Adb: View {
                     }
                 }
                 
-                // ADB 방식 안내
-                HStack {
-                    Image(systemName: "info.circle")
-                        .foregroundColor(.blue)
-                    Text("ADB 방식: 포커스 없이도 작동합니다")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
+                // 프리셋 시스템 안내
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Image(systemName: "star.fill")
+                            .foregroundColor(.orange)
+                        Text("프리셋: 블루스택 게임 컨트롤 설정에서 자동 생성")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    HStack {
+                        Image(systemName: "hand.tap.fill")
+                            .foregroundColor(.green)
+                        Text("좌표 클릭: 포커스 없이 백그라운드에서 자동 클릭")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
                 }
             }
             .padding(.horizontal)
@@ -189,7 +214,7 @@ struct ContentView_Adb: View {
         
         keySenderService.start(
             serials: serials,
-            key: selectedKey,
+            presetName: selectedPreset,
             interval: interval,
             endDate: endDate
         )

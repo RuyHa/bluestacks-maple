@@ -51,4 +51,49 @@ class AdbKeySender {
         // adb shell input keyevent는 한 번에 keydown + keyup을 처리
         _ = sendKey(to: serial, keyCode: keyCode)
     }
+    
+    // 좌표 탭 (게임 컨트롤 방식)
+    func sendTap(to serial: String, x: Int, y: Int) -> Bool {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: adbPath)
+        process.arguments = ["-s", serial, "shell", "input", "tap", "\(x)", "\(y)"]
+        
+        let outputPipe = Pipe()
+        let errorPipe = Pipe()
+        process.standardOutput = outputPipe
+        process.standardError = errorPipe
+        
+        do {
+            try process.run()
+            
+            let outputHandle = outputPipe.fileHandleForReading
+            _ = outputHandle.readDataToEndOfFile()
+            try? outputHandle.close()
+            try? errorPipe.fileHandleForReading.close()
+            
+            process.waitUntilExit()
+            return process.terminationStatus == 0
+        } catch {
+            print("adb 탭 전송 오류: \(error)")
+            return false
+        }
+    }
+    
+    // 다중 좌표 탭 (게임 컨트롤 완전 재현)
+    func sendMultipleTaps(to serial: String, taps: [TapConfig], width: Int, height: Int) {
+        for tap in taps {
+            let (x, y) = tap.toPixelCoordinates(width: width, height: height)
+            
+            if let count = tap.count, let delay = tap.delay {
+                // TapRepeat: 지정된 횟수만큼 반복
+                for _ in 0..<count {
+                    _ = sendTap(to: serial, x: x, y: y)
+                    usleep(UInt32(delay * 1000)) // ms를 μs로 변환
+                }
+            } else {
+                // 일반 Tap: 한 번만 클릭
+                _ = sendTap(to: serial, x: x, y: y)
+            }
+        }
+    }
 }
