@@ -4,7 +4,7 @@ import SwiftUI
 struct BluestacksKeySenderApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView_Adb()
                 .frame(minWidth: 600, minHeight: 600)
         }
         .windowResizability(.contentSize)

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		104CD06A37D74291B4FCAA6E /* AdbKeySender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF01E16F8874BFC8B7CFADA /* AdbKeySender.swift */; };
+		1D0F06D1C9C141D6AA50B0FF /* AdbKeySenderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4981F78D21448FAB88CBA2 /* AdbKeySenderService.swift */; };
+		4A94EC61D0AA432E8A7F1BBF /* ContentView_Adb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5408254EADD94824A92DC1DC /* ContentView_Adb.swift */; };
 		709751512EE9BDEC005CD430 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709751502EE9BDEC005CD430 /* PermissionManager.swift */; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1 /* BluestacksKeySenderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A2 /* BluestacksKeySenderApp.swift */; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A4 /* ContentView.swift */; };
@@ -14,10 +17,15 @@
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A7 /* BluestacksDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A8 /* BluestacksDetector.swift */; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A9 /* KeySender.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AA /* KeySender.swift */; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AB /* KeySenderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AC /* KeySenderService.swift */; };
+		E95C6C4877DE4973A34D6F27 /* AdbBluestacksDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38A2EA7F8B8847D9BE3DA3C5 /* AdbBluestacksDetector.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		2FF01E16F8874BFC8B7CFADA /* AdbKeySender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbKeySender.swift; sourceTree = "<group>"; };
+		38A2EA7F8B8847D9BE3DA3C5 /* AdbBluestacksDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbBluestacksDetector.swift; sourceTree = "<group>"; };
+		5408254EADD94824A92DC1DC /* ContentView_Adb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView_Adb.swift; sourceTree = "<group>"; };
 		709751502EE9BDEC005CD430 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		7E4981F78D21448FAB88CBA2 /* AdbKeySenderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbKeySenderService.swift; sourceTree = "<group>"; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A2 /* BluestacksKeySenderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluestacksKeySenderApp.swift; sourceTree = "<group>"; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A4 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A6 /* BluestacksInstance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluestacksInstance.swift; sourceTree = "<group>"; };
@@ -45,10 +53,14 @@
 				709751502EE9BDEC005CD430 /* PermissionManager.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A2 /* BluestacksKeySenderApp.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A4 /* ContentView.swift */,
+				5408254EADD94824A92DC1DC /* ContentView_Adb.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A6 /* BluestacksInstance.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A8 /* BluestacksDetector.swift */,
+				38A2EA7F8B8847D9BE3DA3C5 /* AdbBluestacksDetector.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AA /* KeySender.swift */,
+				2FF01E16F8874BFC8B7CFADA /* AdbKeySender.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AC /* KeySenderService.swift */,
+				7E4981F78D21448FAB88CBA2 /* AdbKeySenderService.swift */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AE /* Info.plist */,
 			);
 			path = BluestacksKeySender;
@@ -135,11 +147,15 @@
 			files = (
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1 /* BluestacksKeySenderApp.swift in Sources */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A3 /* ContentView.swift in Sources */,
+				4A94EC61D0AA432E8A7F1BBF /* ContentView_Adb.swift in Sources */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A5 /* BluestacksInstance.swift in Sources */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A7 /* BluestacksDetector.swift in Sources */,
+				E95C6C4877DE4973A34D6F27 /* AdbBluestacksDetector.swift in Sources */,
 				709751512EE9BDEC005CD430 /* PermissionManager.swift in Sources */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A9 /* KeySender.swift in Sources */,
+				104CD06A37D74291B4FCAA6E /* AdbKeySender.swift in Sources */,
 				A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1AB /* KeySenderService.swift in Sources */,
+				1D0F06D1C9C141D6AA50B0FF /* AdbKeySenderService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
